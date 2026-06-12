@@ -1,0 +1,108 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MK Archive - La Saga 💿</title>
+    <style>
+        :root {
+            --bg-color: #0d0d0d; --sidebar-bg: #111; --card-bg: #161616;
+            --mk-red: #990000; --mk-gold: #d4af37; --text-color: #dcdcdc; --border-color: #262626;
+        }
+        body {
+            font-family: 'Courier New', Courier, monospace; background-color: var(--bg-color); color: var(--text-color);
+            margin: 0; padding: 0; display: grid; grid-template-columns: 260px 1fr; min-height: 100vh;
+        }
+        .sidebar {
+            background-color: var(--sidebar-bg); border-right: 2px solid var(--mk-red); padding: 30px 15px;
+            display: flex; flex-direction: column; gap: 12px; position: sticky; top: 0; height: 100vh; box-sizing: border-box;
+        }
+        .sidebar h2 { color: var(--mk-gold); font-size: 1.1rem; text-align: center; text-transform: uppercase; border-bottom: 2px solid var(--mk-red); padding-bottom: 10px; margin: 0 0 25px 0; }
+        .sidebar a { text-decoration: none; color: #888; background: #1a1a1a; padding: 12px 15px; border-radius: 4px; font-weight: bold; font-size: 0.85rem; border-left: 4px solid transparent; text-transform: uppercase; transition: all 0.2s; }
+        .sidebar a:hover { color: #fff; background: #222; border-left-color: var(--mk-red); padding-left: 20px; }
+        .sidebar a.active-tab { background: var(--mk-red); color: white; border-left-color: var(--mk-gold); text-shadow: 1px 1px 3px black; }
+        .main-content { padding: 40px; box-sizing: border-box; overflow-y: auto; }
+        .header-section { border-bottom: 2px solid var(--border-color); padding-bottom: 15px; margin-bottom: 30px; }
+        .header-section h1 { margin: 0; color: #fff; font-size: 2rem; text-transform: uppercase; }
+        .header-section p { margin: 5px 0 0 0; color: var(--mk-gold); font-size: 0.95rem; }
+        
+        /* Contenido específico */
+        .saga-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; margin-bottom: 40px; }
+        .saga-card { background: var(--card-bg); border: 1px solid var(--border-color); padding: 25px; border-radius: 4px; }
+        .saga-card:hover { border-color: var(--mk-red); }
+        .game-title { font-size: 1.3rem; color: #fff; margin: 0 0 5px 0; font-weight: bold; }
+        .game-year { font-size: 0.8rem; color: var(--mk-gold); margin: 0 0 15px 0; }
+        .game-info { font-size: 0.85rem; line-height: 1.6; color: #aaa; }
+        .game-info ul { padding-left: 20px; margin-top: 8px; }
+        .user-notes { background: #111; border: 1px solid var(--border-color); padding: 20px; border-left: 10px solid var(--mk-red); }
+        textarea { width: 100%; height: 90px; background: #050505; color: #fff; border: 1px solid var(--border-color); padding: 12px; box-sizing: border-box; font-family: inherit; }
+        @media (max-width: 768px) { body { grid-template-columns: 1fr; } .sidebar { position: relative; height: auto; border-right: none; border-bottom: 2px solid var(--mk-red); } }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>MK COLECCION</h2>
+    <a href="index.html">🐉 Inicio</a>
+    <a href="jugabilidad.html">🎮 Jugabilidad</a>
+    <a href="personajes.html">🥷 Personajes</a>
+    <a href="saga.html" class="active-tab">💿 La Saga</a>
+    <a href="colaboraciones.html">⚔️ Invitados</a>
+</div>
+
+<div class="main-content">
+    <div class="header-section">
+        <h1>Historia de la Franquicia</h1>
+        <p>Evolución de las eras fundamentales de la saga a nivel técnico y narrativo.</p>
+    </div>
+
+    <div class="saga-grid">
+        <!-- Era Clásica -->
+        <div class="saga-card">
+            <h2 class="game-title">Trilogía Original (MK 1 - 3)</h2>
+            <p class="game-year">1992 - 1995 • Arcades y Consolas de 16-bits</p>
+            <div class="game-info">
+                Caracterizada por gráficos digitalizados con actores reales y violencia explícita sin precedentes.
+                <ul>
+                    <li><strong>Hito:</strong> Provocó la creación del sistema de clasificación ESRB.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Era de Reinicio -->
+        <div class="saga-card">
+            <h2 class="game-title">Mortal Kombat 9 (Reboot)</h2>
+            <p class="game-year">2011 • PS3 / Xbox 360 / PC</p>
+            <div class="game-info">
+                El regreso triunfal a las raíces competitivas en un plano bidimensional con entornos gráficos 3D.
+                <ul>
+                    <li><strong>Hito:</strong> Narra de forma unificada la historia de los tres primeros juegos.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Era Moderna -->
+        <div class="saga-card">
+            <h2 class="game-title">Mortal Kombat 1</h2>
+            <p class="game-year">2023 • Nueva Generación de Consolas</p>
+            <div class="game-info">
+                Un nuevo universo creado por el Dios del Fuego Liu Kang, introduciendo el sistema de peleadores *Kameo*.
+                <ul>
+                    <li><strong>Hito:</strong> Gráficos hiperrealistas y mecánicas aéreas dinámicas.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+
+    <div class="user-notes">
+        <h3>📝 Mi Orden de Preferencia de los Juegos:</h3>
+        <textarea id="mk-saga-notes" placeholder="Anota qué títulos has jugado y cuál consideras que tiene la mejor jugabilidad..."></textarea>
+    </div>
+</div>
+
+<script>
+    const sagaNotes = document.getElementById('mk-saga-notes');
+    sagaNotes.value = localStorage.getItem('mk_saga_notes') || '';
+    sagaNotes.addEventListener('input', () => localStorage.setItem('mk_saga_notes', sagaNotes.value));
+</script>
+</body>
+</html>

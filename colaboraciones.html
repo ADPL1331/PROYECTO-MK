@@ -1,0 +1,108 @@
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MK Archive - Invitados ⚔️</title>
+    <style>
+        :root {
+            --bg-color: #0d0d0d; --sidebar-bg: #111; --card-bg: #161616;
+            --mk-red: #990000; --mk-gold: #d4af37; --text-color: #dcdcdc; --border-color: #262626;
+        }
+        body {
+            font-family: 'Courier New', Courier, monospace; background-color: var(--bg-color); color: var(--text-color);
+            margin: 0; padding: 0; display: grid; grid-template-columns: 260px 1fr; min-height: 100vh;
+        }
+        .sidebar {
+            background-color: var(--sidebar-bg); border-right: 2px solid var(--mk-red); padding: 30px 15px;
+            display: flex; flex-direction: column; gap: 12px; position: sticky; top: 0; height: 100vh; box-sizing: border-box;
+        }
+        .sidebar h2 { color: var(--mk-gold); font-size: 1.1rem; text-align: center; text-transform: uppercase; border-bottom: 2px solid var(--mk-red); padding-bottom: 10px; margin: 0 0 25px 0; }
+        .sidebar a { text-decoration: none; color: #888; background: #1a1a1a; padding: 12px 15px; border-radius: 4px; font-weight: bold; font-size: 0.85rem; border-left: 4px solid transparent; text-transform: uppercase; transition: all 0.2s; }
+        .sidebar a:hover { color: #fff; background: #222; border-left-color: var(--mk-red); padding-left: 20px; }
+        .sidebar a.active-tab { background: var(--mk-red); color: white; border-left-color: var(--mk-gold); text-shadow: 1px 1px 3px black; }
+        
+        .main-content { padding: 40px; box-sizing: border-box; overflow-y: auto; }
+        .content-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 20px; margin-top: 20px; }
+        
+        /* Panel del Selector Interno */
+        .selector-box { background: #111; padding: 15px; border: 1px solid var(--border-color); border-radius: 4px; height: fit-content; }
+        .selector-box h3 { color: var(--mk-gold); margin-top: 0; font-size: 0.9rem; text-transform: uppercase; border-bottom: 1px solid var(--mk-red); padding-bottom: 5px; }
+        .colab-btn { display: block; width: 100%; padding: 10px; margin: 8px 0; background: #1a1a1a; border: 1px solid var(--border-color); color: var(--text-color); text-align: left; cursor: pointer; font-family: inherit; font-weight: bold; font-size: 0.8rem; }
+        .colab-btn:hover, .colab-btn.active { background-color: var(--mk-red); color: white; }
+        
+        /* Cuadro de Datos Estilo Bloc */
+        .notepad { background-color: #111; border-left: 10px solid var(--mk-red); border-top: 1px solid var(--border-color); border-right: 1px solid var(--border-color); border-bottom: 1px solid var(--border-color); padding: 20px; min-height: 350px; line-height: 1.6; }
+        .info-title { font-weight: bold; color: var(--mk-gold); text-transform: uppercase; font-size: 0.85rem; }
+        
+        .user-notes { background: #111; border: 1px solid var(--border-color); padding: 20px; margin-top: 30px; border-left: 10px solid var(--mk-red); }
+        textarea { width: 100%; height: 80px; background: #050505; color: #fff; border: 1px solid var(--border-color); padding: 12px; box-sizing: border-box; font-family: inherit; }
+        @media (max-width: 768px) { body { grid-template-columns: 1fr; } .sidebar { position: relative; height: auto; border-right: none; border-bottom: 2px solid var(--mk-red); } .content-layout { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <h2>MK COLECCCION</h2>
+    <a href="index.html">🐉 Inicio</a>
+    <a href="jugabilidad.html">🎮 Jugabilidad</a>
+    <a href="personajes.html">🥷 Personajes</a>
+    <a href="saga.html">💿 La Saga</a>
+    <a href="colaboraciones.html" class="active-tab">⚔️ Invitados</a>
+</div>
+
+<div class="main-content">
+    <div class="header-section">
+        <h1>Expedientes Cruzados (Crossovers)</h1>
+        <p>Análisis de personajes invitados que cruzaron portales hacia el torneo.</p>
+    </div>
+
+    <div class="content-layout">
+        <div class="selector-box">
+            <h3>Categorías</h3>
+            <div id="buttons-container"></div>
+        </div>
+
+        <div class="notepad">
+            <h2 id="colab-title" style="color: var(--mk-red); margin-top:0; font-size: 1.3rem;">Expedientes</h2>
+            <div id="colab-content">
+                <p>Selecciona una categoría para ver los guerreros invitados más letales.</p>
+            </div>
+        </div>
+    </div>
+
+    <div class="user-notes">
+        <h3>🔮 Mi Lista de Invitados Deseados (Wishlist):</h3>
+        <textarea id="colab-notes" placeholder="¿Qué personajes del cine o cómics encajarían con el gore de Mortal Kombat? Apúntalos aquí..."></textarea>
+    </div>
+</div>
+
+<script>
+    const mkColabs = {
+        horror: { title: "Cine de Terror", chars: "Freddy Krueger, Jason Voorhees, Alien, Predator", info: "Iniciaron como DLCs sorpresa y se convirtieron en una tradición de la era clásica de Netherrealm." },
+        action: { title: "Cine de Acción '80", chars: "Terminator T-800, RoboCop, Rambo", info: "Añadidos por la nostalgia de las películas de acción clásicas llenas de armamento pesado." },
+        comics: { title: "Antihéroes de Cómics", chars: "Spawn, Joker, Omni-Man, Homelander", info: "Integración de personajes ultra-violentos provenientes de novelas gráficas contemporáneas." }
+    };
+
+    const container = document.getElementById('buttons-container');
+    Object.keys(mkColabs).forEach(key => {
+        const btn = document.createElement('button');
+        btn.classList.add('colab-btn');
+        btn.innerText = `⚔️ ${mkColabs[key].title}`;
+        btn.onclick = () => {
+            document.querySelectorAll('.colab-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            document.getElementById('colab-title').innerText = mkColabs[key].title;
+            document.getElementById('colab-content').innerHTML = `
+                <p><span class="info-title">Peleadores:</span> <br><span style="color:#fff;">${mkColabs[key].chars}</span></p>
+                <p><span class="info-title">Detalles del Archivo:</span> <br>${mkColabs[key].info}</p>
+            `;
+        };
+        container.appendChild(btn);
+    });
+
+    const colabNotes = document.getElementById('colab-notes');
+    colabNotes.value = localStorage.getItem('mk_colab_notes') || '';
+    colabNotes.addEventListener('input', () => localStorage.setItem('mk_colab_notes', colabNotes.value));
+</script>
+</body>
+</html>
